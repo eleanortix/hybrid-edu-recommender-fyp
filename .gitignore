@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# VS Code
+.vscode/
+
+# Virtual Environments
+venv/
+env/
+.env
+
+# Data and Outputs
+# Note: Usually we ignore data, but for submission the dataset might be kept if small enough.
+# We will still keep the template, but won't strictly ignore data folder unless needed.
+# data/
+outputs/
+!outputs/.gitkeep
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
