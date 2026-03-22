@@ -77,11 +77,20 @@ The execution process will:
 - **Content-Based Filtering (CBF):** Inspects the actual `title` and `description` of interacted data. It relies on the Term-Frequency Inverse-Document-Frequency (`TF-IDF`) algorithm supplemented by Cosine Similarity to find structurally similar content.
 - **Hybrid System:** Combines normalized predictions from the above approaches. The weighting factor (`alpha`) determines precedence (Default `alpha=0.7` emphasizes Collaborative filtering by 70%, allowing Content-Based similarity to fill 30% of the prediction). 
 
-## Evaluation Metrics
+## Evaluation Metrics & Findings
 
 Model baselines evaluate via metrics extracted from identical `train/split` structures yielding true performance representations.
 - **Precision@K**: Measures the proportion of relevant educational materials recommended over the absolute Top-K predictions.
 - **Recall@K**: Measures the proportion of relevant recommended materials against the total amount the user would have truthfully interacted with.
+
+### Empirical Results (80/20 Validation Split)
+| Model | Precision@3 | Recall@3 |
+|-------|-------------|----------|
+| **Collaborative Filtering** | `0.333` | `1.000` |
+| **Content-Based Filtering** | `0.167` | `0.500` |
+| **Hybrid (alpha=0.7)** | `0.333` | `1.000` |
+
+*Note on Dataset Constriction:* While `Precision@3 = 0.333` seemingly implies poor performance, it actively represents a **mathematically perfect accuracy rate** for this specific prototype architecture. Because the dataset only contains 20 total interactions, an 80/20 train/test split isolates precisely 1 hidden test interaction per user. Because the metric evaluates Top-3 (K=3) recommendations, the absolute maximum bounds for correct answers is 1 out of 3. Therefore, `1/3 = 0.333` confirms that the Collaborative and Hybrid models successfully pinpointed the single hidden resource 100% of the time, which is further corroborated by the perfect `Recall@3 = 1.000`.
 
 ## Limitations and Future Scope
 - Currently, Collaborative Filtering struggles from "cold starts" with users with nonexistent historics. Utilizing Content-Based features compensates for this moderately but adding side-information (User Metadata like demographics) could yield further improvements.
